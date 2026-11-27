@@ -1,0 +1,7 @@
+type Amount[U] = Quantity where unit == U
+type Portion = {lot: Text, eligible: Bool, weight: Amount[g], ..extra}
+extern legacy@1 : Dynamic
+fragment preview[T <: Portion](p: T) : Text
+fragment imported(ask: (Lot -> Bool), source: Dynamic) : Portion
+  := legacy.resolve(ask, source)
+publish table using preview, imported

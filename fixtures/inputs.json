@@ -1,0 +1,114 @@
+{
+  "plugins": [
+    {
+      "name": "legacy",
+      "version": 1,
+      "input": "opaque",
+      "output": "Portion"
+    },
+    {
+      "name": "legacy",
+      "version": 2,
+      "input": "lot-id",
+      "output": "Portion"
+    }
+  ],
+  "requests": [
+    {
+      "id": "A",
+      "package": 1,
+      "lot": "T1",
+      "route": "static"
+    },
+    {
+      "id": "B",
+      "package": 1,
+      "lot": "T2",
+      "route": "imported"
+    },
+    {
+      "id": "C",
+      "package": 2,
+      "lot": "T2",
+      "route": "imported"
+    }
+  ],
+  "callbacks": [
+    {
+      "call": "B",
+      "after_package_change": true,
+      "arg": {
+        "lot": "T2"
+      }
+    },
+    {
+      "call": "B",
+      "arg": {
+        "crate": "N9"
+      }
+    },
+    {
+      "call": "C",
+      "arg": {
+        "lot": "T2"
+      }
+    }
+  ],
+  "returns": [
+    {
+      "call": "B",
+      "lot": "T2",
+      "eligible": true,
+      "weight": {
+        "value": 2,
+        "unit": "case"
+      }
+    },
+    {
+      "call": "C",
+      "lot": "T2",
+      "eligible": true,
+      "weight": {
+        "value": 500,
+        "unit": "g"
+      }
+    }
+  ],
+  "groups": [
+    {
+      "id": "linked",
+      "members": [
+        "A",
+        "B"
+      ],
+      "requires_shared_lot": true
+    },
+    {
+      "id": "separate",
+      "members": [
+        "C"
+      ],
+      "requires_shared_lot": false
+    }
+  ],
+  "static_known": [
+    {
+      "call": "A",
+      "lot": "T1",
+      "eligible": true,
+      "weight": {
+        "value": 450,
+        "unit": "g"
+      }
+    },
+    {
+      "call": "preview-B",
+      "lot": "T2",
+      "eligible": true,
+      "weight": {
+        "value": 200,
+        "unit": "g"
+      }
+    }
+  ]
+}
